@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐶 Perrito Candy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="escena" id="escena">
+
+    <!-- Cielo: sol y nubes -->
+    <div class="sol"></div>
+    <div class="sol-chico"></div>
+    <div class="nube nube1"></div>
+    <div class="nube nube2"></div>
+    <div class="nube nube3"></div>
+
+    <!-- Chupeta de espiral (izquierda) -->
+    <svg class="chupeta chupeta-izq" viewBox="0 0 120 260" aria-hidden="true">
+      <rect x="54" y="100" width="12" height="150" rx="6" fill="#fff" stroke="#ffd7e0" stroke-width="2"/>
+      <g class="remolino">
+        <circle cx="60" cy="60" r="52" fill="#fff"/>
+        <path d="M60 60 a6 6 0 0 1 6 6 a12 12 0 0 1 -12 12 a18 18 0 0 1 -18 -18 a24 24 0 0 1 24 -24 a30 30 0 0 1 30 30 a36 36 0 0 1 -36 36 a42 42 0 0 1 -42 -42"
+              fill="none" stroke="#ff4d6d" stroke-width="11" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Chupeta de espiral (derecha) -->
+    <svg class="chupeta chupeta-der" viewBox="0 0 120 260" aria-hidden="true">
+      <rect x="54" y="100" width="12" height="150" rx="6" fill="#fff" stroke="#ffe3c9" stroke-width="2"/>
+      <g class="remolino">
+        <circle cx="60" cy="60" r="52" fill="#fff"/>
+        <path d="M60 60 a6 6 0 0 1 6 6 a12 12 0 0 1 -12 12 a18 18 0 0 1 -18 -18 a24 24 0 0 1 24 -24 a30 30 0 0 1 30 30 a36 36 0 0 1 -36 36 a42 42 0 0 1 -42 -42"
+              fill="none" stroke="#ff9f5a" stroke-width="11" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Bastones de caramelo -->
+    <div class="baston baston1"></div>
+    <div class="baston baston2"></div>
+    <div class="baston baston3"></div>
+
+    <!-- Suelo de dulces -->
+    <div class="suelo suelo-menta"></div>
+    <div class="suelo suelo-rosa"></div>
+    <div class="caramelo c1"></div>
+    <div class="caramelo c2"></div>
+    <div class="caramelo c3"></div>
+    <div class="caramelo c4"></div>
+
+    <!-- El perrito 🐶 dibujado y animado 100% en código -->
+    <div class="perrito-wrap" id="perrito" title="¡Tócame!">
+      <div class="globo" id="globo">¡Guau guau! 🐾</div>
+      <svg class="perrito-svg" viewBox="0 0 300 360" aria-label="Perrito bailando">
+        <defs>
+          <radialGradient id="pelaje" cx="40%" cy="35%" r="80%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="65%" stop-color="#fff0f5"/>
+            <stop offset="100%" stop-color="#ffd9e6"/>
+          </radialGradient>
+          <radialGradient id="orejaRosa" cx="50%" cy="40%" r="70%">
+            <stop offset="0%" stop-color="#ffc2d6"/>
+            <stop offset="100%" stop-color="#ff8fb3"/>
+          </radialGradient>
+          <radialGradient id="orejaCaida" cx="50%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#ffd9e8"/>
+            <stop offset="100%" stop-color="#ffa8c6"/>
+          </radialGradient>
+        </defs>
+
+        <!-- todo el perro baila junto -->
+        <g class="perro">
+
+          <!-- cola -->
+          <g transform="translate(193 242)">
+            <circle class="cola" cx="9" cy="0" r="13" fill="url(#pelaje)"/>
+          </g>
+
+          <!-- piernas (bailan alternadas) -->
+          <g transform="translate(127 288)">
+            <g class="pierna pierna-izq">
+              <rect x="-11" y="0" width="22" height="42" rx="11" fill="url(#pelaje)"/>
+              <ellipse cx="-2" cy="44" rx="15" ry="9" fill="#fff"/>
+            </g>
+          </g>
+          <g transform="translate(173 288)">
+            <g class="pierna pierna-der">
+              <rect x="-11" y="0" width="22" height="42" rx="11" fill="url(#pelaje)"/>
+              <ellipse cx="2" cy="44" rx="15" ry="9" fill="#fff"/>
+            </g>
+          </g>
+
+          <!-- torso -->
+          <g class="torso">
+            <ellipse cx="150" cy="240" rx="50" ry="55" fill="url(#pelaje)"/>
+            <ellipse cx="150" cy="252" rx="28" ry="32" fill="#fff8fb"/>
+          </g>
+
+          <!-- brazos que suben y bajan como en el video -->
+          <g transform="translate(107 210) rotate(-30)">
+            <g class="brazo brazo-izq">
+              <rect x="-9" y="-50" width="18" height="54" rx="9" fill="url(#pelaje)"/>
+              <circle cx="0" cy="-52" r="12" fill="#fff"/>
+            </g>
+          </g>
+          <g transform="translate(193 210) rotate(30)">
+            <g class="brazo brazo-der">
+              <rect x="-9" y="-50" width="18" height="54" rx="9" fill="url(#pelaje)"/>
+              <circle cx="0" cy="-52" r="12" fill="#fff"/>
+            </g>
+          </g>
+
+          <!-- cabeza -->
+          <g class="cabeza">
+            <!-- orejas caídas de perrito (detrás de la cara) -->
+            <g transform="translate(100 60)">
+              <g class="oreja oreja-i">
+                <ellipse cx="-16" cy="44" rx="22" ry="46" fill="url(#orejaCaida)" transform="rotate(14 -16 44)"/>
+              </g>
+            </g>
+            <g transform="translate(200 60)">
+              <g class="oreja oreja-d">
+                <ellipse cx="16" cy="44" rx="22" ry="46" fill="url(#orejaCaida)" transform="rotate(-14 16 44)"/>
+              </g>
+            </g>
+
+            <!-- cara -->
+            <ellipse cx="150" cy="118" rx="76" ry="68" fill="url(#pelaje)"/>
+
+            <!-- manchita de perrito sobre un ojo -->
+            <ellipse cx="182" cy="102" rx="28" ry="27" fill="#ffd4e6" opacity="0.9"/>
+
+            <!-- hocico -->
+            <ellipse cx="150" cy="152" rx="36" ry="28" fill="#fffcfe"/>
+
+            <!-- mejillas -->
+            <ellipse cx="104" cy="146" rx="13" ry="8" fill="#ffaec7" opacity="0.75"/>
+            <ellipse cx="196" cy="146" rx="13" ry="8" fill="#ffaec7" opacity="0.75"/>
+
+            <!-- ojos -->
+            <g class="ojo">
+              <circle cx="118" cy="108" r="14" fill="#3b2a2f"/>
+              <circle cx="123" cy="103" r="5" fill="#fff"/>
+              <circle cx="113" cy="113" r="2.6" fill="#fff" opacity="0.9"/>
+            </g>
+            <g class="ojo">
+              <circle cx="182" cy="108" r="14" fill="#3b2a2f"/>
+              <circle cx="187" cy="103" r="5" fill="#fff"/>
+              <circle cx="177" cy="113" r="2.6" fill="#fff" opacity="0.9"/>
+            </g>
+
+            <!-- nariz grande de perro -->
+            <ellipse cx="150" cy="138" rx="14" ry="10" fill="#5c4149"/>
+            <ellipse cx="145" cy="134" rx="4" ry="3" fill="#8a6a72"/>
+
+            <!-- boca abierta feliz con lengua afuera -->
+            <path d="M130 152 Q150 159 170 152 Q164 180 150 182 Q136 180 130 152 Z" fill="#94414f"/>
+            <ellipse class="lengua" cx="152" cy="177" rx="11" ry="13" fill="#ff9db5"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Título y botones -->
+    <h1 class="titulo">🍭 Perrito frenton 🍬</h1>
+    <div class="botones">
+      <button id="btnBailar">⚡ ¡Turbo baile!</button>
+      <button id="btnDulces">🍬 Lluvia de dulces</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

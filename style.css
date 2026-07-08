@@ -1,0 +1,1002 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Comic Sans MS", "Segoe UI", cursive, sans-serif;
+  user-select: none;
+}
+
+.escena {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffe3ee 0%, #fff1d8 45%, #d8f5ec 100%);
+  /* ritmo del baile: el modo turbo lo acelera */
+  --beat: 0.6s;
+}
+
+.escena.bailando {
+  --beat: 0.34s;
+}
+
+/* ---------- Cielo ---------- */
+.sol {
+  position: absolute;
+  top: 6%;
+  right: 10%;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffd9a0, #ffb45e);
+  box-shadow: 0 0 60px 25px rgba(255, 190, 120, 0.45);
+  animation: latir 4s ease-in-out infinite;
+}
+
+.sol-chico {
+  position: absolute;
+  top: 18%;
+  right: 24%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe6bd, #ffc98a);
+  opacity: 0.8;
+  animation: latir 5s ease-in-out infinite;
+}
+
+@keyframes latir {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.nube {
+  position: absolute;
+  background: #fff;
+  border-radius: 50px;
+  opacity: 0.9;
+  animation: derivar linear infinite;
+}
+
+.nube::before,
+.nube::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.nube1 { width: 140px; height: 44px; top: 12%; left: -180px; animation-duration: 38s; }
+.nube1::before { width: 60px; height: 60px; top: -28px; left: 22px; }
+.nube1::after { width: 44px; height: 44px; top: -18px; left: 72px; }
+
+.nube2 { width: 100px; height: 34px; top: 26%; left: -140px; animation-duration: 50s; animation-delay: -18s; }
+.nube2::before { width: 44px; height: 44px; top: -20px; left: 16px; }
+.nube2::after { width: 32px; height: 32px; top: -13px; left: 52px; }
+
+.nube3 { width: 120px; height: 38px; top: 6%; left: -150px; animation-duration: 44s; animation-delay: -30s; }
+.nube3::before { width: 50px; height: 50px; top: -24px; left: 20px; }
+.nube3::after { width: 38px; height: 38px; top: -15px; left: 62px; }
+
+@keyframes derivar {
+  to { transform: translateX(calc(100vw + 320px)); }
+}
+
+/* ---------- Chupetas (giran y se mecen) ---------- */
+.chupeta {
+  position: absolute;
+  width: clamp(90px, 14vw, 150px);
+  filter: drop-shadow(0 6px 10px rgba(214, 100, 140, 0.25));
+  z-index: 2;
+  animation: mecerse 3.6s ease-in-out infinite;
+}
+
+.chupeta-izq { left: 4%; bottom: 20%; --ang: -10deg; --esc: 1; }
+.chupeta-der { right: 5%; bottom: 24%; --ang: 12deg; --esc: 0.85; animation-duration: 4.4s; }
+
+@keyframes mecerse {
+  0%, 100% { transform: rotate(var(--ang)) scale(var(--esc)); }
+  50% { transform: rotate(calc(var(--ang) + 5deg)) scale(var(--esc)); }
+}
+
+.remolino {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girar 14s linear infinite;
+}
+
+.chupeta-der .remolino { animation-duration: 18s; animation-direction: reverse; }
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Bastones de caramelo (se balancean) ---------- */
+.baston {
+  position: absolute;
+  width: 24px;
+  border-radius: 12px;
+  background: repeating-linear-gradient(45deg, #ff5f7e 0 13px, #fff 13px 26px);
+  box-shadow: inset -5px 0 8px rgba(180, 60, 90, 0.25);
+  z-index: 1;
+  transform-origin: bottom center;
+  animation: balancear 3.2s ease-in-out infinite;
+}
+
+.baston1 { height: 160px; left: 18%; bottom: 12%; --ang: -6deg; }
+.baston2 { height: 120px; right: 20%; bottom: 10%; --ang: 8deg; animation-duration: 3.8s; }
+.baston3 { height: 90px; left: 30%; bottom: 8%; --ang: 4deg; opacity: 0.9; animation-duration: 2.8s; }
+
+@keyframes balancear {
+  0%, 100% { transform: rotate(var(--ang)); }
+  50% { transform: rotate(calc(var(--ang) - 5deg)); }
+}
+
+/* ---------- Suelo ---------- */
+.suelo {
+  position: absolute;
+  border-radius: 50% 50% 0 0;
+  z-index: 3;
+}
+
+.suelo-menta {
+  bottom: -14vh;
+  left: -20vw;
+  width: 90vw;
+  height: 32vh;
+  background: radial-gradient(ellipse at 50% 0%, #c9f2e4, #a8e6d2);
+}
+
+.suelo-rosa {
+  bottom: -16vh;
+  right: -25vw;
+  width: 110vw;
+  height: 34vh;
+  background: radial-gradient(ellipse at 50% 0%, #ffd7e6, #ffc0d8);
+}
+
+/* caramelos que rebotan en el suelo */
+.caramelo {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 4;
+  animation: rebotito 2.2s ease-in-out infinite;
+}
+
+.c1 { width: 34px; height: 34px; left: 12%; bottom: 9%; background: radial-gradient(circle at 35% 35%, #ffe9f2, #ff9dbd); }
+.c2 { width: 24px; height: 24px; left: 26%; bottom: 5%; background: radial-gradient(circle at 35% 35%, #fff6da, #ffc98a); animation-delay: 0.4s; }
+.c3 { width: 40px; height: 40px; right: 14%; bottom: 6%; background: radial-gradient(circle at 35% 35%, #e6fff6, #8fdec5); animation-delay: 0.8s; }
+.c4 { width: 22px; height: 22px; right: 30%; bottom: 11%; background: radial-gradient(circle at 35% 35%, #ffe1ea, #ff8fb3); animation-delay: 1.2s; }
+
+@keyframes rebotito {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ---------- Perrito ---------- */
+.perrito-wrap {
+  position: absolute;
+  bottom: 12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 68vw);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.perrito-svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 14px 18px rgba(214, 100, 140, 0.3));
+  overflow: visible;
+}
+
+/* piezas animadas: giran sobre su articulación */
+.perro,
+.torso,
+.brazo,
+.pierna,
+.cabeza,
+.oreja,
+.cola,
+.ojo,
+.lengua {
+  transform-box: fill-box;
+}
+
+/* el cuerpo entero rebota de lado a lado, como en el video */
+.perro {
+  transform-origin: center bottom;
+  animation: baile calc(var(--beat) * 2) ease-in-out infinite;
+}
+
+@keyframes baile {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  25%      { transform: translateY(-16px) rotate(0deg); }
+  50%      { transform: translateY(0) rotate(4deg); }
+  75%      { transform: translateY(-16px) rotate(0deg); }
+}
+
+/* torso con squash al ritmo */
+.torso {
+  transform-origin: center bottom;
+  animation: squash var(--beat) ease-in-out infinite;
+}
+
+@keyframes squash {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.95); }
+}
+
+/* brazos: suben y bajan alternados (patitas al aire) */
+.brazo {
+  transform-origin: center bottom;
+}
+
+.brazo-izq { animation: brazoArriba var(--beat) ease-in-out infinite; }
+.brazo-der { animation: brazoArribaD var(--beat) ease-in-out infinite; animation-delay: calc(var(--beat) / -2); }
+
+@keyframes brazoArriba {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-48deg); }
+}
+
+@keyframes brazoArribaD {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(48deg); }
+}
+
+/* piernas: pasitos alternados sincronizados con el rebote */
+.pierna {
+  transform-origin: center top;
+}
+
+.pierna-izq { animation: pasoI calc(var(--beat) * 2) ease-in-out infinite; }
+.pierna-der { animation: pasoD calc(var(--beat) * 2) ease-in-out infinite; }
+
+@keyframes pasoI {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(-8deg); }
+}
+
+@keyframes pasoD {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(8deg); }
+}
+
+/* cabeza: se ladea al ritmo contrario del cuerpo */
+.cabeza {
+  transform-origin: center bottom;
+  animation: cabezaBob calc(var(--beat) * 2) ease-in-out infinite;
+}
+
+@keyframes cabezaBob {
+  0%, 100% { transform: rotate(5deg); }
+  25%      { transform: rotate(0deg) translateY(-3px); }
+  50%      { transform: rotate(-5deg); }
+  75%      { transform: rotate(0deg) translateY(-3px); }
+}
+
+/* orejas caídas que se columpian con el baile */
+.oreja {
+  transform-origin: center top;
+}
+
+.oreja-i { animation: flopI var(--beat) ease-in-out infinite; }
+.oreja-d { animation: flopD var(--beat) ease-in-out infinite; animation-delay: calc(var(--beat) / -2); }
+
+@keyframes flopI {
+  0%, 100% { transform: rotate(6deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@keyframes flopD {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(18deg); }
+}
+
+/* colita feliz */
+.cola {
+  transform-origin: left center;
+  animation: menear var(--beat) ease-in-out infinite alternate;
+}
+
+@keyframes menear {
+  from { transform: rotate(-16deg); }
+  to   { transform: rotate(18deg); }
+}
+
+/* parpadeo */
+.ojo {
+  transform-origin: center;
+  animation: parpadear 3.6s ease-in-out infinite;
+}
+
+@keyframes parpadear {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+
+/* lengüita */
+.lengua {
+  transform-origin: center top;
+  animation: lenguita var(--beat) ease-in-out infinite alternate;
+}
+
+@keyframes lenguita {
+  from { transform: scaleY(0.88); }
+  to   { transform: scaleY(1.12); }
+}
+
+/* salto al tocarlo */
+.perrito-wrap.saltando {
+  animation: salto 0.6s ease-out;
+}
+
+@keyframes salto {
+  0%   { transform: translateX(-50%) translateY(0) scale(1, 1); }
+  35%  { transform: translateX(-50%) translateY(-70px) rotate(-8deg) scale(0.95, 1.08); }
+  70%  { transform: translateX(-50%) translateY(0) rotate(4deg) scale(1.08, 0.9); }
+  100% { transform: translateX(-50%) translateY(0) scale(1, 1); }
+}
+
+/* globo de "¡Guau!" */
+.globo {
+  position: absolute;
+  top: -46px;
+  right: -20px;
+  background: #fff;
+  color: #ff5f8d;
+  font-weight: bold;
+  font-size: 1.05rem;
+  padding: 8px 16px;
+  border-radius: 20px 20px 20px 4px;
+  box-shadow: 0 6px 14px rgba(214, 100, 140, 0.3);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.globo.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- Título y botones ---------- */
+.titulo {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  color: #ff5f8d;
+  text-shadow: 2px 3px 0 #fff, 4px 7px 12px rgba(255, 120, 160, 0.35);
+  z-index: 6;
+  white-space: nowrap;
+  animation: flotarTitulo 3s ease-in-out infinite;
+}
+
+@keyframes flotarTitulo {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-1deg); }
+  50% { transform: translateX(-50%) translateY(-8px) rotate(1deg); }
+}
+
+.botones {
+  position: absolute;
+  bottom: 3.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  z-index: 6;
+}
+
+.botones button {
+  font-family: inherit;
+  font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #ff7fa5, #ff5f8d);
+  border: 3px solid #fff;
+  border-radius: 999px;
+  padding: 10px 22px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 95, 141, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.botones button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(255, 95, 141, 0.5);
+}
+
+.botones button:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* ---------- Partículas (JS) ---------- */
+.particula {
+  position: absolute;
+  bottom: -40px;
+  font-size: 1.4rem;
+  z-index: 4;
+  pointer-events: none;
+  animation: subir linear forwards;
+}
+
+@keyframes subir {
+  from { transform: translateY(0) rotate(0deg); opacity: 1; }
+  to   { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.dulce {
+  position: absolute;
+  top: -50px;
+  font-size: 1.7rem;
+  z-index: 7;
+  pointer-events: none;
+  animation: caer linear forwards;
+}
+
+@keyframes caer {
+  from { transform: translateY(0) rotate(0deg); }
+  to   { transform: translateY(115vh) rotate(540deg); }
+}
+
+.corazon {
+  position: absolute;
+  font-size: 1.5rem;
+  z-index: 7;
+  pointer-events: none;
+  animation: explotar 0.9s ease-out forwards;
+}
+
+@keyframes explotar {
+  from { transform: translate(0, 0) scale(0.6); opacity: 1; }
+  to   { transform: translate(var(--tx), var(--ty)) scale(1.4); opacity: 0; }
+}
+
+.nota {
+  position: absolute;
+  font-size: 1.6rem;
+  color: #ff5f8d;
+  z-index: 7;
+  pointer-events: none;
+  animation: notaFlota 1.6s ease-out forwards;
+}
+
+@keyframes notaFlota {
+  from { transform: translateY(0) rotate(-10deg) scale(0.7); opacity: 1; }
+  to   { transform: translateY(-140px) rotate(15deg) scale(1.3); opacity: 0; }
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Móviles pequeños (hasta 480px) */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .escena {
+    --beat: 0.7s;
+  }
+
+  .escena.bailando {
+    --beat: 0.4s;
+  }
+
+  /* Ajustar soles */
+  .sol {
+    width: 70px;
+    height: 70px;
+    top: 5%;
+    right: 8%;
+    box-shadow: 0 0 40px 15px rgba(255, 190, 120, 0.35);
+  }
+
+  .sol-chico {
+    width: 35px;
+    height: 35px;
+    top: 15%;
+    right: 20%;
+  }
+
+  /* Chupetas más pequeñas */
+  .chupeta {
+    width: clamp(70px, 12vw, 100px);
+  }
+
+  .chupeta-izq {
+    left: 3%;
+    bottom: 22%;
+  }
+
+  .chupeta-der {
+    right: 3%;
+    bottom: 26%;
+  }
+
+  /* Bastones más pequeños */
+  .baston1 {
+    height: 120px;
+    left: 16%;
+  }
+
+  .baston2 {
+    height: 90px;
+    right: 18%;
+  }
+
+  .baston3 {
+    height: 70px;
+    left: 28%;
+  }
+
+  /* Perrito más pequeño */
+  .perrito-wrap {
+    width: min(240px, 70vw);
+    bottom: 10vh;
+  }
+
+  /* Globo más pequeño */
+  .globo {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    top: -38px;
+    right: -15px;
+  }
+
+  /* Título más pequeño */
+  .titulo {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    top: 3%;
+  }
+
+  /* Botones más pequeños y centrados */
+  .botones {
+    bottom: 2.5vh;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 90%;
+    max-width: 320px;
+  }
+
+  .botones button {
+    font-size: clamp(0.8rem, 2vw, 0.95rem);
+    padding: 8px 16px;
+    border: 2px solid #fff;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  /* Partículas */
+  .particula {
+    font-size: 1rem;
+  }
+
+  .dulce {
+    font-size: 1.3rem;
+  }
+
+  .corazon {
+    font-size: 1.1rem;
+  }
+
+  .nota {
+    font-size: 1.2rem;
+  }
+
+  @keyframes salto {
+    0% { transform: translateX(-50%) translateY(0) scale(1, 1); }
+    35% { transform: translateX(-50%) translateY(-50px) rotate(-8deg) scale(0.95, 1.08); }
+    70% { transform: translateX(-50%) translateY(0) rotate(4deg) scale(1.08, 0.9); }
+    100% { transform: translateX(-50%) translateY(0) scale(1, 1); }
+  }
+
+  @keyframes caer {
+    from { transform: translateY(0) rotate(0deg); }
+    to { transform: translateY(105vh) rotate(540deg); }
+  }
+
+  @keyframes subir {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+}
+
+/* Móviles medianos (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .escena {
+    --beat: 0.65s;
+  }
+
+  .escena.bailando {
+    --beat: 0.37s;
+  }
+
+  /* Soles */
+  .sol {
+    width: 90px;
+    height: 90px;
+    top: 6%;
+    right: 10%;
+    box-shadow: 0 0 50px 20px rgba(255, 190, 120, 0.4);
+  }
+
+  .sol-chico {
+    width: 40px;
+    height: 40px;
+    top: 16%;
+    right: 22%;
+  }
+
+  /* Chupetas */
+  .chupeta {
+    width: clamp(80px, 13vw, 120px);
+  }
+
+  .chupeta-izq {
+    left: 4%;
+    bottom: 21%;
+  }
+
+  .chupeta-der {
+    right: 4%;
+    bottom: 25%;
+  }
+
+  /* Bastones */
+  .baston1 {
+    height: 140px;
+    left: 17%;
+  }
+
+  .baston2 {
+    height: 105px;
+    right: 19%;
+  }
+
+  .baston3 {
+    height: 80px;
+    left: 29%;
+  }
+
+  /* Perrito */
+  .perrito-wrap {
+    width: min(280px, 65vw);
+    bottom: 11vh;
+  }
+
+  /* Globo */
+  .globo {
+    font-size: 0.95rem;
+    padding: 7px 14px;
+    top: -42px;
+    right: -18px;
+  }
+
+  /* Título */
+  .titulo {
+    font-size: clamp(1.4rem, 4.5vw, 2.2rem);
+    top: 3.5%;
+  }
+
+  /* Botones */
+  .botones {
+    bottom: 3vh;
+    gap: 12px;
+  }
+
+  .botones button {
+    font-size: clamp(0.85rem, 2.2vw, 1rem);
+    padding: 9px 18px;
+  }
+
+  /* Partículas */
+  .particula {
+    font-size: 1.2rem;
+  }
+
+  .dulce {
+    font-size: 1.5rem;
+  }
+
+  .corazon {
+    font-size: 1.2rem;
+  }
+
+  .nota {
+    font-size: 1.4rem;
+  }
+
+  @keyframes salto {
+    0% { transform: translateX(-50%) translateY(0) scale(1, 1); }
+    35% { transform: translateX(-50%) translateY(-60px) rotate(-8deg) scale(0.95, 1.08); }
+    70% { transform: translateX(-50%) translateY(0) rotate(4deg) scale(1.08, 0.9); }
+    100% { transform: translateX(-50%) translateY(0) scale(1, 1); }
+  }
+}
+
+/* Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .escena {
+    --beat: 0.63s;
+  }
+
+  .escena.bailando {
+    --beat: 0.36s;
+  }
+
+  /* Soles */
+  .sol {
+    width: 100px;
+    height: 100px;
+    top: 6.5%;
+    right: 12%;
+    box-shadow: 0 0 55px 22px rgba(255, 190, 120, 0.42);
+  }
+
+  .sol-chico {
+    width: 42px;
+    height: 42px;
+    top: 18%;
+    right: 25%;
+  }
+
+  /* Chupetas */
+  .chupeta {
+    width: clamp(90px, 13.5vw, 130px);
+  }
+
+  .chupeta-izq {
+    left: 5%;
+    bottom: 20%;
+  }
+
+  .chupeta-der {
+    right: 5%;
+    bottom: 24%;
+  }
+
+  /* Bastones */
+  .baston1 {
+    height: 150px;
+    left: 19%;
+  }
+
+  .baston2 {
+    height: 110px;
+    right: 21%;
+  }
+
+  .baston3 {
+    height: 85px;
+    left: 31%;
+  }
+
+  /* Perrito */
+  .perrito-wrap {
+    width: min(300px, 62vw);
+    bottom: 11.5vh;
+  }
+
+  /* Globo */
+  .globo {
+    font-size: 1rem;
+    padding: 8px 15px;
+    top: -44px;
+    right: -19px;
+  }
+
+  /* Título */
+  .titulo {
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    top: 4%;
+  }
+
+  /* Botones */
+  .botones {
+    bottom: 3.5vh;
+    gap: 13px;
+  }
+
+  .botones button {
+    font-size: clamp(0.9rem, 2.3vw, 1.05rem);
+    padding: 10px 20px;
+    border: 3px solid #fff;
+  }
+
+  .botones button:hover {
+    transform: translateY(-3px) scale(1.06);
+  }
+}
+
+/* Desktop (1025px en adelante) */
+@media (min-width: 1025px) {
+  .escena {
+    --beat: 0.6s;
+  }
+
+  .escena.bailando {
+    --beat: 0.34s;
+  }
+
+  /* Soles se mantienen grandes */
+  .sol {
+    width: 110px;
+    height: 110px;
+    top: 6%;
+    right: 10%;
+    box-shadow: 0 0 60px 25px rgba(255, 190, 120, 0.45);
+  }
+
+  .sol-chico {
+    width: 46px;
+    height: 46px;
+    top: 18%;
+    right: 24%;
+  }
+
+  /* Chupetas */
+  .chupeta {
+    width: clamp(100px, 14vw, 150px);
+  }
+
+  .chupeta-izq {
+    left: 4%;
+    bottom: 20%;
+  }
+
+  .chupeta-der {
+    right: 5%;
+    bottom: 24%;
+  }
+
+  /* Bastones */
+  .baston1 {
+    height: 160px;
+    left: 18%;
+  }
+
+  .baston2 {
+    height: 120px;
+    right: 20%;
+  }
+
+  .baston3 {
+    height: 90px;
+    left: 30%;
+  }
+
+  /* Perrito */
+  .perrito-wrap {
+    width: min(320px, 68vw);
+    bottom: 12vh;
+  }
+
+  /* Globo */
+  .globo {
+    font-size: 1.05rem;
+    padding: 8px 16px;
+    top: -46px;
+    right: -20px;
+  }
+
+  /* Título */
+  .titulo {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    top: 4%;
+  }
+
+  /* Botones */
+  .botones {
+    bottom: 3.5vh;
+    gap: 14px;
+  }
+
+  .botones button {
+    font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+    padding: 10px 22px;
+    border: 3px solid #fff;
+  }
+
+  .botones button:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  .botones button:active {
+    transform: translateY(1px) scale(0.97);
+  }
+}
+
+/* Pantallas ultraancho (1400px+) */
+@media (min-width: 1400px) {
+  .sol {
+    width: 120px;
+    height: 120px;
+    top: 7%;
+    box-shadow: 0 0 65px 28px rgba(255, 190, 120, 0.48);
+  }
+
+  .sol-chico {
+    width: 50px;
+    height: 50px;
+  }
+
+  .chupeta {
+    width: clamp(110px, 15vw, 160px);
+  }
+
+  .perrito-wrap {
+    width: min(340px, 70vw);
+    bottom: 13vh;
+  }
+
+  .titulo {
+    font-size: clamp(2rem, 5.2vw, 3.2rem);
+  }
+}
+
+/* Orientación horizontal en móviles */
+@media (max-height: 600px) and (orientation: landscape) {
+  .escena {
+    --beat: 0.5s;
+  }
+
+  .titulo {
+    top: 2%;
+    font-size: 1.2rem;
+  }
+
+  .perrito-wrap {
+    bottom: 8vh;
+    width: min(200px, 50vw);
+  }
+
+  .botones {
+    bottom: 1.5vh;
+    gap: 8px;
+  }
+
+  .botones button {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .baston1,
+  .baston2,
+  .baston3 {
+    display: none;
+  }
+
+  .chupeta {
+    width: clamp(60px, 10vw, 90px);
+    bottom: 15%;
+  }
+
+  .caramelo {
+    display: none;
+  }
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
